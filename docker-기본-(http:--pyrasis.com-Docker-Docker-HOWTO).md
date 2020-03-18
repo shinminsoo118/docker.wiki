@@ -109,7 +109,18 @@ CMD ["nginx"]
 EXPOSE 80
 EXPOSE 443
 ```
+우분투 14.04를 기반으로 nginx서버를 설치한 Docker 이미지를 생성합니다.<br />
+- FROM : 어떤 이미지를 기반으로 할지 설정합니다. Docker이미지는 기존에 만들어진 이미지를 기반으로 생성합니다.<이미지 이름>:<태그> 형식으로 설정합니다.
+- MAINTAINER : 메인테이너 정보입니다.
+- RUN : Shell스크립트 혹은 명령을 실행합니다.
+이미지 생성 중에는 사용자 입력을 받을 수 없으므로 apt-get install 명령에서 -y 옵션을 사용합니다(yum install도 동일).나머지는 nginx설정입니다.
+- VOLUME : 호스팅와 공유할 디렉토리 목록입니다. docker run 명령에서 -v옵션으로 설정할 수 있습니다. <br />
+example) -v /root/data:/data 호소트의 /root/data 디렉토리를 Docker컨테이너의 /data 디렉토리에 연결합니다.
+- CMD : 컨테이너가 시작되었을때 실행할 실행파일 또는 스크립트입니다.
+- WORKDIR : CMD에서 설정한 실행 파일이 실행될 디렉터리입니다.
+- EXPOSE : 호스트와 연결할 포트번호입니다.
 
+####
 
 
 
