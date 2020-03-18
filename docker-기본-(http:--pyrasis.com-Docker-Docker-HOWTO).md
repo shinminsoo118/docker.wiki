@@ -88,5 +88,28 @@ docker rmi <이미지 이름>:<태그> 형식입니다. 이미지 이름 대신 
 
 #### 이미지 생성하기
 
+Dockerfile은 Docker 이미지 설정 파일입니다. Dockerfile에 설정된 내용대로 이미지를 생성합니다. <br />
+
+touch Dockerfile <br />
+```java
+FROM ubuntu:14.04
+MAINTAINER Foo Bar <foo@bar.com>
+
+RUN apt-get update
+RUN apt-get install -y nginx
+RUN echo "\ndaemon off;" >> /etc/nginx/nginx.conf
+RUN chown -R www-data:www-data /var/lib/nginx
+
+VOLUME ["/data", "/etc/nginx/site-enabled", "/var/log/nginx"]
+
+WORKDIR /etc/nginx
+
+CMD ["nginx"]
+
+EXPOSE 80
+EXPOSE 443
+```
+
+
 
 
